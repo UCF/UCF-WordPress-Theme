@@ -12,7 +12,7 @@
   );
   font-size: $font-size-xs;
 
-  @include media-breakpoint-down(xs) {
+  @include media-breakpoint-down(sm) {
     display: none;
   }
 
