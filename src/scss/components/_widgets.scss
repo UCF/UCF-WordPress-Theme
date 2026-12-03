@@ -37,7 +37,7 @@
 
   ul {
     list-style-type: none;
-    margin-top: $spacer-y * 1.5;
+    margin-top: $spacer * 1.5;
     padding-left: 0;
   }
 }
@@ -45,7 +45,7 @@
 .widget_recent_entries {
   li {
     &:not(:last-child) {
-      margin-bottom: $spacer-y * 1.25;
+      margin-bottom: $spacer * 1.25;
     }
 
     a {
@@ -62,8 +62,8 @@
     display: block;
     font-size: $font-size-xs;
     letter-spacing: $letter-spacing-base;
-    margin-top: $spacer-y * .25;
-    padding-bottom: $spacer-y * .25;
+    margin-top: $spacer * .25;
+    padding-bottom: $spacer * .25;
     text-transform: uppercase;
   }
 }
@@ -71,13 +71,13 @@
 .widget_rss {
   li {
     &:not(:last-child) {
-      margin-bottom: $spacer-y * 1.5;
+      margin-bottom: $spacer * 1.5;
     }
 
     .rsswidget {
       display: inline-block;
       font-weight: bold;
-      margin-bottom: $spacer-y * .25;
+      margin-bottom: $spacer * .25;
 
       @include hover-focus {
         text-decoration: underline;
@@ -106,8 +106,8 @@
 
   .rssSummary {
     font-size: $font-size-xs;
-    margin-bottom: $spacer-y * .5;
-    margin-top: $spacer-y * .5;
+    margin-bottom: $spacer * .5;
+    margin-top: $spacer * .5;
 
     @include media-breakpoint-up(md) {
       font-size: $font-size-sm;

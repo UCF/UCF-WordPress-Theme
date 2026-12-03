@@ -1,6 +1,15 @@
 .media-background-video-toggle {
-  @include button-variant(rgba($white, .75), rgba($black, .3), transparent);
-  @include button-variant-overrides(rgba($white, .75), rgba($black, .75), transparent, $white);
+  @include button-variant(
+    $background: rgba($black, .3),
+    $border: transparent,
+    $color: rgba($white, .75),
+    $hover-background: rgba($black, .75),
+    $hover-border: transparent,
+    $hover-color: $white,
+    $active-background: rgba($black, .75),
+    $active-border: transparent,
+    $active-color: $white
+  );
   font-size: $font-size-xs;
 
   @include media-breakpoint-down(xs) {
@@ -8,9 +17,9 @@
   }
 
   .media-background-container & {
-    bottom: $grid-gutter-width-base * .5;
+    bottom: $grid-gutter-width * .5;
     position: absolute;
-    right: $grid-gutter-width-base * .5;
+    right: $grid-gutter-width * .5;
     z-index: 2;
   }
 }

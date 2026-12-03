@@ -7,15 +7,18 @@
 }
 
 .ucf-degree-search-btn-group {
-  @extend .input-group-btn;
+  // Bootstrap 5 removed .input-group-btn; buttons now sit directly inside
+  // .input-group. The degree search plugin still wraps its button, so make
+  // the wrapper a flex item that stretches the button to the input's height.
+  display: flex;
 }
 
 .ucf-degree-search-submit {
   @extend .btn;
-  @include button-variant($btn-primary-color, $btn-primary-bg, $btn-primary-border);
+  @extend .btn-primary;
   @include ucfwp-icon($icon-degree-search);
 }
 
 .ucf-degree-search-submit-text {
-  @include sr-only;
+  @include visually-hidden;
 }
