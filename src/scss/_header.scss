@@ -33,7 +33,7 @@
   }
 
   &:not([class*='bg-']) {
-    background-color: $gray;
+    background-color: $gray-500;
   }
 }
 
@@ -65,7 +65,7 @@
 
 .header-title {
   display: block;
-  font-family: $font-family-slab-serif;
+  font-family: $headings-font-family;
   font-size: 8.75vw;
   font-weight: 400;
   line-height: 1;
@@ -89,7 +89,7 @@
 
 .header-subtitle {
   display: block;
-  font-family: $font-family-slab-serif;
+  font-family: $headings-font-family;
   font-size: 4.25vw;
   font-weight: 400;
   line-height: $line-height-base;
@@ -110,7 +110,7 @@
     color: $white;
 
     .wi {
-      color: $brand-primary;
+      color: $primary;
     }
   }
 }
@@ -140,7 +140,7 @@
 
   .navbar-collapse {
     @include media-breakpoint-down(md) {
-      background-color: transparentize(darken($brand-default, 25%), .025);
+      background-color: transparentize(darken($default, 25%), .025);
       left: 0;
       position: absolute;
       right: 0;
@@ -163,7 +163,7 @@
     @include media-breakpoint-down(md) {
       margin-left: 0;
       margin-right: 0;
-      padding: $grid-gutter-width-base * .5;
+      padding: $grid-gutter-width * .5;
     }
 
     .nav-link {
@@ -212,11 +212,11 @@
 
     .nav-item:last-child {
       @include media-breakpoint-up(lg) {
-        margin-right: -$grid-gutter-width-base;
+        margin-right: -$grid-gutter-width;
       }
 
       .nav-link {
-        background-color: $brand-primary;
+        background-color: $primary;
         color: $black;
         text-shadow: none;
 

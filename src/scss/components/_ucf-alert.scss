@@ -12,13 +12,15 @@
   &.ucf-alert-type-update,
   &.ucf-alert-type-weather,
   &.ucf-alert-type-police {
-    @include alert-variant($alert-danger-bg, $alert-danger-border, $alert-danger-text);
+    --#{$prefix}alert-bg: #{$danger-bg-subtle};
+    --#{$prefix}alert-border-color: #{$danger-border-subtle};
+    --#{$prefix}alert-color: #{$black};
 
     .ucf-alert-content {
-      color: $alert-danger-text;
+      color: $black;
 
       @include hover-focus {
-        color: $brand-danger-aw;
+        color: $danger-text-emphasis;
         text-decoration: none;
       }
     }
@@ -44,13 +46,15 @@
   }
 
   &.ucf-alert-type-message {
-    @include alert-variant($alert-info-bg, $alert-info-border, $alert-info-text);
+    --#{$prefix}alert-bg: #{$info-bg-subtle};
+    --#{$prefix}alert-border-color: #{$info-border-subtle};
+    --#{$prefix}alert-color: #{$black};
 
     .ucf-alert-content {
-      color: $alert-info-text;
+      color: $black;
 
       @include hover-focus {
-        color: $brand-info-aw;
+        color: $info-text-emphasis;
         text-decoration: none;
       }
     }

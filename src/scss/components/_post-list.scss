@@ -63,10 +63,10 @@
   }
 
   .newsitem-heading {
-    font-size: $font-size-base-md;
+    font-size: $font-size-body-md;
 
     @include media-breakpoint-up(md) {
-      font-size: $font-size-base-md;
+      font-size: $font-size-body-md;
     }
   }
 
