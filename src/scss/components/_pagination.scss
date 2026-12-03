@@ -36,7 +36,7 @@
     &.current {
       // Copied from Athena `.pagination .page-item.active .page-link`:
       background-color: $pagination-active-bg;
-      border-color: $pagination-active-border;
+      border-color: $pagination-active-border-color;
       color: $pagination-active-color;
       z-index: 2;
     }
@@ -44,9 +44,9 @@
     &.dots {
       // (Mostly) copied from Athena `.pagination .page-item.disabled .page-link`:
       background-color: $pagination-disabled-bg;
-      border-color: transparent transparent transparent $pagination-disabled-border;
+      border-color: transparent transparent transparent $pagination-disabled-border-color;
       color: transparent;
-      cursor: $cursor-disabled;
+      cursor: not-allowed;
       padding-left: 0;
       padding-right: 0;
       pointer-events: none;

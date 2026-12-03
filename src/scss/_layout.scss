@@ -9,17 +9,19 @@ body {
 }
 
 .screen-reader-text {
-  @include sr-only();
+  @include visually-hidden();
 }
 
 .skip-navigation {
-  @include sr-only();
-  @include sr-only-focusable();
+  // Bootstrap 5's visually-hidden-focusable hides the link until it has
+  // focus. Don't combine it with visually-hidden, whose !important rules
+  // would keep the link hidden even when focused.
+  @include visually-hidden-focusable();
 
   &:focus {
-    left: $spacer-x;
+    left: $spacer;
     position: absolute;
-    top: calc(#{$ucf-header-height} + #{$spacer-y});
+    top: calc(#{$ucf-header-height} + #{$spacer});
     z-index: 4;
   }
 }
