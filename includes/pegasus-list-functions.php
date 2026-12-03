@@ -56,17 +56,17 @@ if ( !function_exists( 'ucfwp_pegasus_list_display_featured_content' ) ) {
 					<?php echo $issue_title; ?>
 				</a>
 				<span class="d-block mt-2 mt-md-4 mb-2 text-muted text-uppercase">Featured Story</span>
-				<a class="h3 font-slab-serif text-secondary text-decoration-none hover-text-underline" href="<?php echo $cover_story_url; ?>" target="_blank">
+				<a class="h3 text-secondary text-decoration-none hover-text-underline" href="<?php echo $cover_story_url; ?>" target="_blank">
 					<?php echo $cover_story_title; ?>
 				</a>
 				<p class="mt-3 mb-4"><?php echo $cover_story_blurb; ?></p>
 				<a class="btn btn-primary" href="<?php echo $issue_url; ?>" target="_blank">
-					Read More<span class="sr-only"> from <?php echo $issue_title; ?></span>
+					Read More<span class="visually-hidden"> from <?php echo $issue_title; ?></span>
 				</a>
 			</div>
 		</div>
 
-		<hr class="hidden-lg-up my-4 my-md-5">
+		<hr class="d-lg-none my-4 my-md-5">
 
 		<div class="row">
 		<?php foreach( $items as $item ) :
@@ -94,7 +94,7 @@ if ( !function_exists( 'ucfwp_pegasus_list_display_featured_content' ) ) {
 		?>
 			<div class="col-lg-3 mb-4">
 				<div class="row">
-					<div class="col-3 col-lg-12 pr-0 pr-sm-3">
+					<div class="col-3 col-lg-12 pe-0 pe-sm-3">
 						<a class="text-secondary" href="<?php echo $issue_url; ?>" target="_blank">
 							<img class="w-100 mb-3" src="<?php echo $thumbnail_url; ?>" alt="<?php echo $issue_title; ?>">
 						</a>
@@ -104,7 +104,7 @@ if ( !function_exists( 'ucfwp_pegasus_list_display_featured_content' ) ) {
 							<?php echo $issue_title; ?>
 						</a>
 						<span class="d-block mt-2 mt-md-3 mb-1 small text-muted text-uppercase">Featured Story</span>
-						<a class="h5 font-slab-serif text-secondary text-decoration-none hover-text-underline mb-3" href="<?php echo $cover_story_url; ?>" target="_blank">
+						<a class="h5 text-secondary text-decoration-none hover-text-underline mb-3" href="<?php echo $cover_story_url; ?>" target="_blank">
 							<?php echo $cover_story_title; ?>
 						</a>
 						<p class="my-2"><?php echo $cover_story_blurb; ?></p>
