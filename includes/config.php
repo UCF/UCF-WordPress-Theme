@@ -13,7 +13,8 @@ define( 'UCFWP_THEME_TEMPLATE_PARTS_PATH', 'template-parts' );
 define( 'UCFWP_THEME_CUSTOMIZER_PREFIX', 'ucfwp_' );
 define( 'UCFWP_MAINSITE_NAV_URL', 'https://www.ucf.edu/wp-json/ucf-rest-menus/v1/menus/23' );
 define( 'UCFWP_THEME_CUSTOMIZER_DEFAULTS', serialize( array(
-	'person_thumbnail' => UCFWP_THEME_STATIC_URL . '/img/person-no-photo.png'
+	'person_thumbnail' => UCFWP_THEME_STATIC_URL . '/img/person-no-photo.png',
+	'athena_v1_compat' => true
 ) ) );
 
 
@@ -109,6 +110,13 @@ function ucfwp_define_customizer_sections( $wp_customize ) {
 		UCFWP_THEME_CUSTOMIZER_PREFIX . 'performance',
 		array(
 			'title' => 'Performance'
+		)
+	);
+
+	$wp_customize->add_section(
+		UCFWP_THEME_CUSTOMIZER_PREFIX . 'athena',
+		array(
+			'title' => 'Athena Framework'
 		)
 	);
 }
@@ -285,6 +293,26 @@ function ucfwp_define_customizer_fields( $wp_customize ) {
 			'label'       => 'Additional Required Origins for DNS Prefetching',
 			'description' => 'Specify a comma-separated list of domains to third-party origins that should be prefetched using <code>&lt;link rel="dns-prefetch"&gt;</code> that WordPress doesn\'t already handle out-of-the-box.',
 			'section'     => UCFWP_THEME_CUSTOMIZER_PREFIX . 'performance'
+		)
+	);
+
+	// Athena Framework
+	$wp_customize->add_setting(
+		'athena_v1_compat',
+		array(
+			'default'           => ucfwp_get_theme_mod_default( 'athena_v1_compat' ),
+			'sanitize_callback' => 'wp_validate_boolean'
+		)
+	);
+
+	$wp_customize->add_control(
+		'athena_v1_compat',
+		array(
+			'type'        => 'checkbox',
+			'label'       => 'Load the Athena v1 compatibility layer',
+			'description' => 'Loads a stylesheet and script that let content written for Athena v1 (Bootstrap 4) keep working, such as <code>.bg-inverse</code> classes and <code>data-toggle</code> attributes.<br><br>
+								Turn this off only once this site\'s content, plugins and child theme no longer output v1 markup. A plugin or child theme can keep it on regardless of this setting.',
+			'section'     => UCFWP_THEME_CUSTOMIZER_PREFIX . 'athena'
 		)
 	);
 }
