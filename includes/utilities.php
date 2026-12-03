@@ -157,6 +157,22 @@ function ucfwp_get_theme_mod_or_default( $theme_mod, $defaults=UCFWP_THEME_CUSTO
 
 
 /**
+ * Whether to load the Athena v1 compatibility stylesheet and script.
+ *
+ * On by default. Site admins turn it off in the Customizer once a site's
+ * markup is migrated. Plugins and child themes that still output v1 markup
+ * can force it on with the `ucfwp_enable_athena_v1_compat` filter.
+ *
+ * @since 1.0.0
+ * @return bool
+ **/
+function ucfwp_athena_v1_compat_enabled() {
+	$enabled = wp_validate_boolean( ucfwp_get_theme_mod_or_default( 'athena_v1_compat' ) );
+	return (bool) apply_filters( 'ucfwp_enable_athena_v1_compat', $enabled );
+}
+
+
+/**
  * Check if the content is empty
  *
  * @since 0.2.2

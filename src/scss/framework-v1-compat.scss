@@ -1,0 +1,6 @@
+// Athena v1 compatibility layer, compiled against this theme's variables so
+// that its aliases (e.g. .bg-inverse, .font-condensed) use the theme's
+// overrides rather than Athena's defaults.
+@import 'variables';
+
+@import './ucf-athena-framework/src/scss/framework-v1-compat';

@@ -51,6 +51,12 @@ function ucfwp_enqueue_frontend_assets() {
 		'domain' => $site_url['host'],
 		'mediaBgVideoViewportMin' => intval( apply_filters( 'ucfwp_media_background_video_viewport_min_width', 576 ) )
 	) );
+
+	// Register the Athena v1 compatibility layer
+	if ( ucfwp_athena_v1_compat_enabled() ) {
+		wp_enqueue_style( 'athena-v1-compat', UCFWP_THEME_CSS_URL . '/framework-v1-compat.min.css', array( 'style' ), $theme_version );
+		wp_enqueue_script( 'athena-v1-compat', UCFWP_THEME_JS_URL . '/framework-v1-compat.min.js', array( 'script' ), $theme_version, true );
+	}
 }
 
 add_action( 'wp_enqueue_scripts', 'ucfwp_enqueue_frontend_assets' );

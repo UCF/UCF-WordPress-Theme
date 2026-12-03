@@ -219,12 +219,20 @@ gulp.task('move-components-athena-fonts', (done) => {
   done();
 });
 
+// Copy Athena's v1 compatibility shim as-is. It stays a separate file, not
+// part of script.min.js, so sites can switch it off without a rebuild.
+gulp.task('move-components-athena-compat-js', () => {
+  return gulp.src(`${config.packagesPath}/ucf-athena-framework/dist/js/framework-v1-compat.min.js`)
+    .pipe(gulp.dest(config.dist.jsPath));
+});
+
 // Run all component-related tasks
 gulp.task('components', gulp.parallel(
   'move-components-fontawesome-4',
   'move-components-fontawesome-5',
   'move-components-fontawesome-6',
-  'move-components-athena-fonts'
+  'move-components-athena-fonts',
+  'move-components-athena-compat-js'
 ));
 
 
@@ -240,6 +248,11 @@ gulp.task('scss-lint-theme', () => {
 // Compile theme stylesheet
 gulp.task('scss-build-theme', () => {
   return buildCSS(`${config.src.scssPath}/style.scss`);
+});
+
+// Compile the Athena v1 compatibility stylesheet against the theme's variables
+gulp.task('scss-build-compat', () => {
+  return buildCSS(`${config.src.scssPath}/framework-v1-compat.scss`);
 });
 
 // Compile Font Awesome v4 stylesheet
@@ -287,6 +300,7 @@ gulp.task('scss-build-fa6', (done) => {
 gulp.task('css', gulp.series(
   'scss-lint-theme',
   'scss-build-theme',
+  'scss-build-compat',
   'scss-build-fa4',
   'scss-build-fa5',
   'scss-build-fa6'
