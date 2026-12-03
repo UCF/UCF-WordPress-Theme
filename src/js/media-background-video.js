@@ -130,11 +130,13 @@
     $btns.each(function () {
       const $btn = $(this);
       // NOTE: All toggle btns, whether included in the page header or
-      // elsewhere, must have the class 'hidden-xs-up'. The click handler will
-      // not be assigned to the button if it doesn't have this class.
-      if ($btn.hasClass('hidden-xs-up')) {
+      // elsewhere, must start hidden with the class 'd-none'. The click
+      // handler will not be assigned to the button if it doesn't have this
+      // class. 'hidden-xs-up' is the Athena v1 equivalent, still accepted so
+      // that child theme markup keeps working.
+      if ($btn.hasClass('d-none') || $btn.hasClass('hidden-xs-up')) {
         $btn
-          .removeClass('hidden-xs-up')
+          .removeClass('d-none hidden-xs-up')
           .on('click', btnClickHandler);
       }
     });

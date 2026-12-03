@@ -130,7 +130,7 @@ if ( ! function_exists( 'ucfwp_get_media_background_video' ) ) {
 
 		ob_start();
 	?>
-		<video class="hidden-xs-down media-background media-background-video object-fit-cover" aria-hidden="true" preload="none" muted <?php if ( $loop ) { ?>loop<?php } ?> <?php echo $object_position_attr; ?>>
+		<video class="d-none d-sm-block media-background media-background-video object-fit-cover" aria-hidden="true" preload="none" muted <?php if ( $loop ) { ?>loop<?php } ?> <?php echo $object_position_attr; ?>>
 			<?php if ( isset( $videos['webm'] ) ) : ?>
 			<source src="<?php echo $videos['webm']; ?>" type="video/webm">
 			<?php endif; ?>
@@ -142,7 +142,7 @@ if ( ! function_exists( 'ucfwp_get_media_background_video' ) ) {
 			<?php echo UCF\Video_Vtt\Tools\get_track_markup( $videos['mp4'] ); ?>
 			<?php endif; ?>
 		</video>
-		<button class="media-background-video-toggle btn play-enabled hidden-xs-up" type="button" data-toggle="button" aria-pressed="false" aria-label="Play or pause background videos">
+		<button class="media-background-video-toggle btn play-enabled d-none" type="button" data-bs-toggle="button" aria-pressed="false" aria-label="Play or pause background videos">
 			<span class="media-background-video-pause" aria-hidden="true"></span>
 			<span class="media-background-video-play" aria-hidden="true"></span>
 		</button>
