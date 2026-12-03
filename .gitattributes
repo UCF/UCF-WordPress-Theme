@@ -1,0 +1,4 @@
+# Collapse compiled assets and the lockfile in GitHub diffs so reviews focus on source
+static/css/*.min.css linguist-generated=true
+static/js/*.min.js linguist-generated=true
+package-lock.json linguist-generated=true
