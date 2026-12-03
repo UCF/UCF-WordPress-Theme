@@ -14,20 +14,20 @@ $menu = wp_nav_menu( array(
 	'depth'           => 2,
 	'echo'            => false,
 	'fallback_cb'     => 'bs4Navwalker::fallback',
-	'menu_class'      => 'nav navbar-nav ml-md-auto',
+	'menu_class'      => 'nav navbar-nav ms-md-auto',
 	'theme_location'  => 'header-menu',
 	'walker'          => new bs4Navwalker()
 ) );
 ?>
 
-<nav class="navbar navbar-toggleable-md navbar-custom<?php echo $image ? ' py-2 py-sm-4 navbar-inverse header-gradient' : ' navbar-inverse bg-inverse-t-3'; ?>" aria-label="Site navigation">
+<nav class="navbar navbar-expand-lg navbar-custom<?php echo $image ? ' py-2 py-sm-4 header-gradient' : ' bg-secondary-t-3'; ?>" data-bs-theme="dark" aria-label="Site navigation">
 	<div class="container d-flex flex-row flex-nowrap justify-content-between">
 		<<?php echo $title_elem; ?> class="mb-0">
-			<a class="navbar-brand mr-lg-5" href="<?php echo get_home_url(); ?>"><?php echo bloginfo( 'name' ); ?></a>
+			<a class="navbar-brand me-lg-5" href="<?php echo get_home_url(); ?>"><?php echo bloginfo( 'name' ); ?></a>
 		</<?php echo $title_elem; ?>>
 
 		<?php if ( $menu ): ?>
-		<button class="navbar-toggler ml-auto align-self-start collapsed" type="button" data-toggle="collapse" data-target="#header-menu" aria-controls="header-menu" aria-expanded="false" aria-label="Toggle navigation">
+		<button class="navbar-toggler ms-auto align-self-start collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#header-menu" aria-controls="header-menu" aria-expanded="false" aria-label="Toggle navigation">
 			<span class="navbar-toggler-text">Navigation</span>
 			<span class="navbar-toggler-icon"></span>
 		</button>
