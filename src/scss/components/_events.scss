@@ -79,7 +79,7 @@
 .ucf-events-modern-nodesc {
 
   .ucf-event-row-margin {
-    @include media-breakpoint-down(sm) {
+    @include media-breakpoint-down(md) {
       margin-bottom: .5rem;
     }
   }

@@ -28,7 +28,7 @@
   ul.page-numbers > li > span {
     @extend .page-link;
 
-    @include media-breakpoint-down(sm) {
+    @include media-breakpoint-down(md) {
       padding-left: .6rem;
       padding-right: .6rem;
     }
