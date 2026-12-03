@@ -1,0 +1,32 @@
+{
+  "extends": [
+    "stylelint-config-twbs-bootstrap"
+  ],
+  "ignoreFiles": [
+    "node_modules/**",
+    "static/**"
+  ],
+  "reportDescriptionlessDisables": false,
+  "rules": {
+    "selector-max-class": null,
+    "selector-max-compound-selectors": null,
+    "selector-no-qualifying-type": null,
+    "selector-max-id": null,
+    "declaration-no-important": null,
+    "scss/dollar-variable-default": null,
+    "@stylistic/string-quotes": "single",
+    "order/properties-order": null,
+    "order/properties-alphabetical-order": true,
+    "font-weight-notation": null,
+    "value-keyword-case": [
+      "lower",
+      {
+        "ignoreKeywords": [
+          "/^[A-Z]/"
+        ],
+        "camelCaseSvgKeywords": true
+      }
+    ],
+    "selector-class-pattern": null
+  }
+}
