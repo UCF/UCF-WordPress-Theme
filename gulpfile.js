@@ -9,7 +9,6 @@ const isFixed      = require('gulp-eslint-if-fixed');
 const babel        = require('gulp-babel');
 const rename       = require('gulp-rename');
 const sass         = require('gulp-sass')(require('sass'));
-const sassLint     = require('gulp-sass-lint');
 const sassVars     = require('gulp-sass-vars');
 const uglify       = require('gulp-uglify');
 const merge        = require('merge');
@@ -48,23 +47,44 @@ if (fs.existsSync('./gulp-config.json')) {
 // Helper functions
 //
 
-// Convenience method that returns current
-// version of Font Awesome 6 
-function getFA6Version() {
-  return config.packageLock['dependencies']['@fortawesome/fontawesome-pro']['version'] || null;
+// Returns the installed version of an npm package, or null if it isn't
+// installed. Reads the lockfile's `packages` key, which npm writes in
+// lockfile v2 and v3 (the older `dependencies` key is gone in v3).
+// Optional dependencies, like Font Awesome Pro, appear in the lockfile even
+// when they could not be installed, so we also check node_modules.
+function getPackageVersion(name) {
+  const lockEntry = (config.packageLock.packages || {})[`node_modules/${name}`];
+  /* eslint-disable-next-line no-sync */
+  if (!lockEntry || !fs.existsSync(`${config.packagesPath}/${name}`)) {
+    return null;
+  }
+  return lockEntry.version || null;
 }
 
-// version of Font Awesome 5
+function getFA6Version() {
+  return getPackageVersion('@fortawesome/fontawesome-pro');
+}
+
 function getFA5Version() {
-  return config.packageLock['dependencies']['@fortawesome/fontawesome-free']['version'] || null;
+  return getPackageVersion('@fortawesome/fontawesome-free');
 }
 
 // Base SCSS linting function
-function lintSCSS(src) {
-  return gulp.src(src)
-    .pipe(sassLint())
-    .pipe(sassLint.format())
-    .pipe(sassLint.failOnError());
+// NOTE: see linter rules and excluded files in .stylelintrc.json
+async function lintSCSS(src) {
+  const stylelint = (await import('stylelint')).default;
+  const result = await stylelint.lint({
+    files: src,
+    formatter: 'string'
+  });
+
+  if (result.report) {
+    console.log(result.report); // eslint-disable-line no-console
+  }
+
+  if (result.errored) {
+    throw new Error('Stylelint found errors in SCSS files.');
+  }
 }
 
 // Base SCSS compile function
@@ -75,9 +95,17 @@ function buildCSS(src, dest, vars) {
   return gulp.src(src)
     .pipe(sassVars(vars))
     .pipe(sass({
-      includePaths: [config.src.scssPath, config.packagesPath]
+      loadPaths: [config.src.scssPath, config.packagesPath],
+      // Our dependencies (Bootstrap, Font Awesome) still use `@import` and
+      // Sass's global functions. Silence only those known deprecations in
+      // dependency code; warnings from our own files still print.
+      quietDeps: true,
+      silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function']
     })
-      .on('error', sass.logError))
+      .on('error', function (error) {
+        sass.logError.call(this, error);
+        process.exitCode = 1;
+      }))
     .pipe(cleanCSS())
     .pipe(autoprefixer({
       // Supported browsers added in package.json ("browserslist")
@@ -152,12 +180,10 @@ gulp.task('move-components-fontawesome-4', (done) => {
 
 // Copy Font Awesome 5 files
 gulp.task('move-components-fontawesome-5', (done) => {
-  // Delete existing font files
-  del(`${config.dist.fontPath}/font-awesome-5/**/*`);
-
-  // Move font files
+  // Only replace the committed font files when the package is installed
   const fa5Version = getFA5Version();
   if (fa5Version) {
+    del.sync(`${config.dist.fontPath}/font-awesome-5/**/*`);
     gulp.src(`${config.packagesPath}/@fortawesome/fontawesome-free/webfonts/**/*`)
       .pipe(gulp.dest(`${config.dist.fontPath}/font-awesome-5/${fa5Version}`));
   } else {
@@ -169,11 +195,12 @@ gulp.task('move-components-fontawesome-5', (done) => {
 
 // Copy Font Awesome 6 files
 gulp.task('move-components-fontawesome-6', (done) => {
+    // Only replace the committed font files when the package is installed.
+    // Font Awesome Pro is an optional dependency that needs a private
+    // registry token, so it is often missing from local installs.
     const fa6Version = getFA6Version();
-    // Delete existing font files
-    del(`${config.dist.fontPath}/font-awesome-6/**/*`);
-
     if(fa6Version){
+      del.sync(`${config.dist.fontPath}/font-awesome-6/**/*`);
       gulp.src(`${config.packagesPath}/@fortawesome/fontawesome-pro/webfonts/**/*`)
       .pipe(gulp.dest(`${config.dist.fontPath}/font-awesome-6/${fa6Version}`));
     } else {
@@ -226,7 +253,7 @@ gulp.task('scss-build-fa5', (done) => {
 
   if (!fa5Version) {
     console.log('Could not build Font Awesome 5 CSS--version not found');
-    done();
+    return done();
   }
   return buildCSS(
     `${config.src.scssPath}/font-awesome-5.scss`,
@@ -243,7 +270,7 @@ gulp.task('scss-build-fa6', (done) => {
 
   if (!fa6Version) {
     console.log('Could not build Font Awesome 6 CSS--version not found');
-    done();
+    return done();
   }
   return buildCSS(
     `${config.src.scssPath}/font-awesome-6.scss`,
