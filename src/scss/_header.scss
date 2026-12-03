@@ -149,8 +149,8 @@
     }
 
     @include media-breakpoint-down(xs) {
-      left: -$navbar-padding-x;
-      right: -$navbar-padding-x;
+      left: calc(-1 * var(--#{$prefix}navbar-padding-x));
+      right: calc(-1 * var(--#{$prefix}navbar-padding-x));
     }
 
     &.collapse.show,
