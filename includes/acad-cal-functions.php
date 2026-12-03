@@ -18,7 +18,7 @@ if ( !function_exists( 'ucfwp_academic_calendar_modern_title' ) ) {
 		ob_start();
 		if ( isset( $args['title'] ) ) :
 	?>
-		<h2 class="mt-2 mb-4 mb-md-5 text-inverse"><span class="academic-calendar-title-icon align-middle" aria-hidden="true"></span> <?php echo $args['title']; ?></h2>
+		<h2 class="mt-2 mb-4 mb-md-5 text-white"><span class="academic-calendar-title-icon align-middle" aria-hidden="true"></span> <?php echo $args['title']; ?></h2>
 	<?php
 		endif;
 		return ob_get_clean();
@@ -33,13 +33,13 @@ if ( !function_exists( 'ucfwp_academic_calendar_modern_content' ) ) {
 	?>
 		<div class="row pt-2 pt-md-0">
 			<div class="col-lg-4 mb-4 mb-lg-0">
-				<h3 class="h5 mb-3"><span class="badge badge-inverse">Up Next</span></h3>
+				<h3 class="h5 mb-3"><span class="badge bg-white text-black">Up Next</span></h3>
 				<?php
 				if ( !empty( $items ) ) :
 					$first_item = array_shift( $items );
 				?>
 				<div class="academic-calendar-item">
-					<a class="text-decoration-none hover-parent text-inverse" href="<?php echo $first_item->directUrl; ?>" target="_blank">
+					<a class="text-decoration-none hover-parent text-white" href="<?php echo $first_item->directUrl; ?>" target="_blank">
 						<span class="title h4 mb-3 d-block hover-child-text-underline"><?php echo $first_item->summary; ?></span>
 						<?php echo ucfwp_academic_calendar_format_date( $first_item->dtstart, $first_item->dtend ); ?>
 						<?php if ( ! empty( $first_item->description ) ) : ?>
@@ -52,12 +52,12 @@ if ( !function_exists( 'ucfwp_academic_calendar_modern_content' ) ) {
 				<?php endif; ?>
 			</div>
 			<div class="col-lg-7 offset-lg-1">
-				<h3 class="h5 mb-3"><span class="badge badge-inverse">Looking Ahead</span></h3>
+				<h3 class="h5 mb-3"><span class="badge bg-white text-black">Looking Ahead</span></h3>
 				<?php if ( !empty( $items ) ) : ?>
 				<div class="academic-calendar-columns">
 					<?php foreach ( $items as $item ) : ?>
 					<div class="academic-calendar-item">
-						<a class="text-decoration-none hover-parent text-inverse" href="<?php echo $item->directUrl; ?>" target="_blank">
+						<a class="text-decoration-none hover-parent text-white" href="<?php echo $item->directUrl; ?>" target="_blank">
 							<?php echo ucfwp_academic_calendar_format_date( $item->dtstart, $item->dtend ); ?>
 							<span class="title hover-child-text-underline"><?php echo $item->summary; ?></span>
 						</a>

@@ -94,13 +94,13 @@ if ( class_exists( 'UCF_People_PostType' ) ) {
 				case 'none':
 					break;
 				case '5':
-					$fa_email_icon = 'fas fa-envelope fa-fw mr-1';
-					$fa_phone_icon = 'fas fa-phone fa-fw mr-1';
+					$fa_email_icon = 'fas fa-envelope fa-fw me-1';
+					$fa_phone_icon = 'fas fa-phone fa-fw me-1';
 					break;
 				case '4':
 				default:
-					$fa_email_icon = 'fa fa-envelope fa-fw mr-1';
-					$fa_phone_icon = 'fa fa-phone fa-fw mr-1';
+					$fa_email_icon = 'fa fa-envelope fa-fw me-1';
+					$fa_phone_icon = 'fa fa-phone fa-fw me-1';
 					break;
 			}
 
@@ -125,7 +125,7 @@ if ( class_exists( 'UCF_People_PostType' ) ) {
 						</strong>
 
 						<?php if ( $job_title = get_field( 'person_jobtitle', $item->ID ) ): ?>
-						<div class="mb-2 font-italic person-job-title">
+						<div class="mb-2 fst-italic person-job-title">
 							<?php echo $job_title; ?>
 						</div>
 						<?php endif; ?>
@@ -141,7 +141,7 @@ if ( class_exists( 'UCF_People_PostType' ) ) {
 					<div class="person-email">
 						<a href="mailto:<?php echo $email; ?>">
 							<?php if ( $fa_email_icon ): ?><span class="<?php echo $fa_email_icon; ?>" aria-hidden="true"></span><?php endif; ?>Email
-							<span class="sr-only"> <?php echo $email; ?></span>
+							<span class="visually-hidden"> <?php echo $email; ?></span>
 						</a>
 					</div>
 					<?php endif; ?>
@@ -271,7 +271,7 @@ if ( ! function_exists( 'ucfwp_post_list_display_news' ) ) {
 
 						<div class="row">
 							<?php if ( $item_img ) : ?>
-							<div class="col-3 col-md-2 pr-0">
+							<div class="col-3 col-md-2 pe-0">
 								<img src="<?php echo $item_img; ?>" srcset="<?php echo $item_img_srcset; ?>" class="ucf-post-list-thumbnail-image img-fluid" alt="">
 							</div>
 							<?php endif; ?>

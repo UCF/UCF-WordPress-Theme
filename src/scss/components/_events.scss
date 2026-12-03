@@ -100,7 +100,11 @@
   .ucf-event-start-time {
     color: $default;
 
-    *[class*='bg-inverse'] & {
+    // bg-inverse is Athena v1's dark background, still used in content
+    // while the v1 compatibility layer is supported.
+    *[class*='bg-secondary'] &,
+    *[class*='bg-inverse'] &,
+    [data-bs-theme='dark'] & {
       color: $primary;
     }
   }
