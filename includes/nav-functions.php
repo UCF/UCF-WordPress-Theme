@@ -199,7 +199,7 @@ if ( !class_exists( 'bs4Navwalker' ) ) {
 		*/
 		public function start_lvl( &$output, $depth = 0, $args = array() ) {
 			$indent = str_repeat("\t", $depth);
-			$output .= "\n$indent<div class=\"dropdown-menu dropdown-menu-right\">\n";
+			$output .= "\n$indent<div class=\"dropdown-menu dropdown-menu-end\">\n";
 		}
 
 		/**
@@ -301,7 +301,9 @@ if ( !class_exists( 'bs4Navwalker' ) ) {
 
 			if ($depth === 0 && in_array('menu-item-has-children', $classes)) {
 				$atts['class']       .= ' dropdown-toggle';
-				$atts['data-toggle']  = 'dropdown';
+				$atts['data-bs-toggle'] = 'dropdown';
+				$atts['role']           = 'button';
+				$atts['aria-expanded']  = 'false';
 			}
 
 			if ($depth > 0) {
