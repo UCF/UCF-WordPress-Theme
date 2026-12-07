@@ -128,6 +128,8 @@
 
   // Bootstrap 4's containers were positioned; Bootstrap 5's are not. The
   // collapsed menu below is placed against the container, as it was in v1.
+  // (v1 also offset the menu by -1rem on small screens to cancel the
+  // navbar's side padding. Bootstrap 5's navbar has none, so no offset.)
   > .container {
     position: relative;
   }
@@ -152,12 +154,6 @@
       right: 0;
       top: $nav-height;
       z-index: 1;
-    }
-
-    @include media-breakpoint-down(xs) {
-      // Bleed past the container's padding to the edges of the screen
-      left: calc(var(--#{$prefix}gutter-x) * -.5);
-      right: calc(var(--#{$prefix}gutter-x) * -.5);
     }
 
     &.collapse.show,
