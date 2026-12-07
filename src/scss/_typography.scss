@@ -22,7 +22,7 @@ p:empty {
     }
 
     &::before {
-      color: $ucf-gold;
+      color: $primary;
       content: '';
       display: inline-block;
       font: normal normal normal .8em/1 FontAwesome; // stylelint-disable-line font-family-no-missing-generic-family-keyword

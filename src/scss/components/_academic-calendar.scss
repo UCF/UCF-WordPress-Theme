@@ -2,7 +2,7 @@
   .academic-calendar-columns {
     @include media-breakpoint-up(sm) {
       column-count: 2;
-      column-width: $grid-gutter-width-base;
+      column-width: $grid-gutter-width;
     }
   }
 

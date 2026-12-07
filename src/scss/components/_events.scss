@@ -5,7 +5,7 @@
 
   .ucf-event-when,
   .ucf-event-content {
-    padding-bottom: $grid-gutter-width-base;
+    padding-bottom: $grid-gutter-width;
   }
 
   .ucf-event-start-datetime {
@@ -52,11 +52,11 @@
   }
 
   .ucf-event-title {
-    font-size: $font-size-base;
+    font-size: $font-size-body;
     font-weight: bold;
 
     @include media-breakpoint-up(md) {
-      font-size: $font-size-base-md;
+      font-size: $font-size-body-md;
     }
   }
 
@@ -98,10 +98,10 @@
 
   .ucf-event-start-date,
   .ucf-event-start-time {
-    color: $brand-default;
+    color: $default;
 
     *[class*='bg-inverse'] & {
-      color: $brand-primary;
+      color: $primary;
     }
   }
 

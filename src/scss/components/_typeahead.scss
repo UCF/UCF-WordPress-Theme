@@ -6,15 +6,13 @@
   }
 
   .tt-hint {
-    color: $gray-light;
+    color: $gray-300;
     height: 100%;
     line-height: 1;
-    padding: calc(#{$input-padding-y} + #{$btn-border-width - $input-btn-border-width}) $input-padding-x;
+    // $input-btn-border-width is a CSS variable in v2, so the subtraction
+    // has to happen in calc(), not in Sass.
+    padding: calc(#{$input-padding-y} + #{$btn-border-width} - #{$input-btn-border-width}) $input-padding-x;
     width: 100%;
-
-    @include media-breakpoint-up(md) {
-      padding: calc(#{$input-padding-y-md} + #{$btn-border-width - $input-btn-border-width}) $input-padding-x;
-    }
   }
 
   .tt-menu {
