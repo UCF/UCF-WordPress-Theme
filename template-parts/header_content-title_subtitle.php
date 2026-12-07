@@ -16,7 +16,7 @@ $subtitle_elem = ( $h1 === 'subtitle' ) ? $h1_elem : 'span';
 			</div>
 			<?php if ( $subtitle ) : ?>
 			<div class="clearfix"></div>
-			<div class="d-inline-block bg-inverse">
+			<div class="d-inline-block text-bg-secondary">
 				<<?php echo $subtitle_elem; ?> class="header-subtitle"><?php echo $subtitle; ?></<?php echo $subtitle_elem; ?>>
 			</div>
 			<?php endif; ?>

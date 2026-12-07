@@ -42,10 +42,10 @@ if ( !function_exists( 'ucfwp_alert_display_faicon' ) ) {
 		ob_start();
 	?>
 		<div class="container">
-			<div class="row no-gutters">
+			<div class="row g-0">
 				<div class="col col-lg-8 offset-lg-2">
 					<a class="ucf-alert-content">
-						<div class="row no-gutters">
+						<div class="row g-0">
 							<div class="col-auto">
 								<span class="ucf-alert-icon" aria-hidden="true"></span>
 							</div>
