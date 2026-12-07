@@ -3,7 +3,7 @@
   padding: 0;
 
   &.container {
-    @include media-breakpoint-down(xs) {
+    @include media-breakpoint-down(sm) {
       width: calc(100% - #{$grid-gutter-width});
     }
   }
@@ -78,7 +78,7 @@
 
 // Specific class for img-based fact graphics (not text)
 .fact-header-icon {
-  @include media-breakpoint-down(xs) {
+  @include media-breakpoint-down(sm) {
     height: 25vw;
   }
 }
