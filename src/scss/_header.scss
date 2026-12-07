@@ -126,6 +126,12 @@
 .navbar-mainsite {
   z-index: 3;
 
+  // Bootstrap 4's containers were positioned; Bootstrap 5's are not. The
+  // collapsed menu below is placed against the container, as it was in v1.
+  > .container {
+    position: relative;
+  }
+
   .navbar-toggler {
     flex: 0 0 auto;
     max-width: 100%;
@@ -149,8 +155,9 @@
     }
 
     @include media-breakpoint-down(sm) {
-      left: calc(-1 * var(--#{$prefix}navbar-padding-x));
-      right: calc(-1 * var(--#{$prefix}navbar-padding-x));
+      // Bleed past the container's padding to the edges of the screen
+      left: calc(var(--#{$prefix}gutter-x) * -.5);
+      right: calc(var(--#{$prefix}gutter-x) * -.5);
     }
 
     &.collapse.show,
