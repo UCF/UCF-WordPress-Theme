@@ -18,7 +18,7 @@ Both files get enqueued in `includes/meta.php` after `style` and `script`, contr
 
 - **A Customizer setting, `athena_v1_compat`, on by default.** This is the switch a site admin uses once a site is clean.
 - **A filter, `ucfwp_enable_athena_v1_compat`.** Child themes and plugins can force the layer on while their own markup is still v1, whatever the Customizer says.
-- **The CLI command turns the setting off for us** once all three gates below pass. Nobody has to remember to do it.
+- **The CLI command can turn the setting off, but only when asked.** It can verify just one of the three gates below, so it never switches compat off on its own. A person confirms the other two and passes an explicit flag.
 
 The shim's load order is safe. Bootstrap 5 reads `data-bs-*` attributes when someone clicks, not when the page loads, so rewriting attributes in the footer is early enough. The shim also watches for content added after load.
 
@@ -44,7 +44,9 @@ All of these can be rewritten. How we rewrite them matters more than whether we 
 
 **It runs once per site, and it records that it ran.** One mapping is ambiguous. In v1, `.bg-secondary` and `.card-secondary` meant white; in v2, `.bg-secondary` means black. A post an editor writes after the upgrade could use v2's `.bg-secondary` on purpose, and a second run would turn it white. The command should mark each site as migrated, store a per-post marker, and refuse to run again without `--force`.
 
-**Dry run first, with a way to undo it.** The default mode should write a diff report per site and change nothing. A real run should save each original value to a backup meta key (`_athena_v1_original`) and log what changed, and a `revert` subcommand should restore those values. Pantheon's database backups are the fallback, but restoring one would also roll back every edit made since the run, so we shouldn't depend on them.
+**Dry run first, with a way to undo it.** The default mode should write a diff report per site and change nothing. A real run should save each original value to a backup meta key (`_athena_v1_original`), along with a hash of the value it wrote, and log what changed. A `revert` subcommand should restore those values. Pantheon's database backups are the fallback, but restoring one would also roll back every edit made since the run, so we shouldn't depend on them.
+
+**`revert` must not undo later edits either.** If an editor changes a page after the migration, restoring its original value throws that edit away, the same problem a database restore has. So `revert` should restore a record only when its current value still matches the stored hash. It should list every record that has changed since the run and leave them alone unless it is run with `--force`.
 
 ## Where it can't fully work
 
@@ -65,6 +67,6 @@ We should build the command as `wp ucfwp athena-migrate`, with three subcommands
 
 - **`audit`** reports v1 usage without changing anything. With `--render`, it also runs each post's content through `the_content` and scans the output. That pass catches what plugins, shortcodes and child themes emit at render time, which a database scan misses. Once Athena Shortcodes v2 is installed, any v1 markup still showing up in this pass comes from somewhere else.
 - **`run`** applies the mechanical renames with the safeguards above. It defaults to a dry run.
-- **`revert`** restores the original values from the backup meta.
+- **`revert`** restores the original values from the backup meta, skipping and reporting any record edited since the run.
 
-A site can switch the compat layer off when three things are true: `audit --render` comes back clean, the other plugins and the child theme it uses have shipped v2 markup, and its stored CSS and JS have been reviewed. The command can check the first condition itself and turn the setting off. The other two are release work in other repositories. Because of that, **the plugin and child-theme releases, not the command, set the timeline for retiring the compat layer.**
+A site can switch the compat layer off when three things are true: `audit --render` comes back clean, the other plugins and the child theme it uses have shipped v2 markup, and its stored CSS and JS have been reviewed. The command can check only the first condition. When `audit --render` is clean, it should say so and print the command that turns compat off. That command takes an explicit `--disable-compat` flag, which someone runs after confirming the other two. Those are release work in other repositories, and turning compat off for a site whose child theme still outputs v1 markup would break it with no warning. Because of that, **the plugin and child-theme releases, not the command, set the timeline for retiring the compat layer.**
