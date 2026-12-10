@@ -30,7 +30,7 @@
     "sass": "^1.108.2",
     "stylelint": "^16.26.1",
     "stylelint-config-twbs-bootstrap": "^16.1.0",
-    "ucf-athena-framework": "^2.0.0-alpha.1"
+    "ucf-athena-framework": "^2.0.0-alpha.2"
   },
   "browserslist": [
     "last 2 versions"
