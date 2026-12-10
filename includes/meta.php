@@ -32,10 +32,6 @@ function ucfwp_enqueue_frontend_assets() {
 			break;
 	}
 
-	// Register the condensed font stylesheet
-	wp_enqueue_style( 'din-font-stylesheet', 'https://use.typekit.net/efd2jyc.css' );
-	$style_deps[] = 'din-font-stylesheet';
-
 	// Register main theme stylesheet
 	wp_enqueue_style( 'style', UCFWP_THEME_CSS_URL . '/style.min.css', $style_deps, $theme_version );
 
@@ -96,8 +92,9 @@ if ( $gw_verify ):
 <?php endif; ?>
 <?php
 	$fallback_fonts = (array) apply_filters( 'ucfwp_preload_athena_fallback_fonts', array(
-		UCFWP_THEME_FONT_URL . '/ucf-sans-serif-alt/ucfsansserifalt-medium-webfont.woff2',
-		UCFWP_THEME_FONT_URL . '/ucf-sans-serif-alt/ucfsansserifalt-bold-webfont.woff2',
+		// Athena v2's body and heading faces (Latin subsets), self-hosted
+		UCFWP_THEME_FONT_URL . '/montserrat/montserrat-latin-wght-normal.woff2',
+		UCFWP_THEME_FONT_URL . '/oswald/oswald-latin-wght-normal.woff2',
 	) );
 	foreach ( $fallback_fonts as $fb_font ) :
 ?>
