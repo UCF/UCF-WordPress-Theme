@@ -24,7 +24,7 @@ if ( empty( $result ) || $customizing ) {
 if ( $result ):
 	$menu = $result;
 ?>
-	<nav class="navbar navbar-expand-lg navbar-mainsite py-2<?php echo $image ? ' py-sm-4 header-gradient' : ' bg-secondary-t-3 py-lg-4'; ?>" data-bs-theme="dark" aria-label="Site navigation">
+	<nav class="navbar navbar-expand-lg navbar-mainsite py-2<?php echo $image ? ' py-sm-4 header-gradient' : ' bg-dark-t-3 py-lg-4'; ?>" data-bs-theme="dark" aria-label="Site navigation">
 		<div class="container">
 			<button class="navbar-toggler ms-auto collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#header-menu" aria-controls="header-menu" aria-expanded="false" aria-label="Toggle navigation">
 				<span class="navbar-toggler-text">Navigation</span>

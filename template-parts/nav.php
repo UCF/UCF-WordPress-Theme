@@ -20,7 +20,7 @@ $menu = wp_nav_menu( array(
 ) );
 ?>
 
-<nav class="navbar navbar-expand-lg navbar-custom<?php echo $image ? ' py-2 py-sm-4 header-gradient' : ' bg-secondary-t-3'; ?>" data-bs-theme="dark" aria-label="Site navigation">
+<nav class="navbar navbar-expand-lg navbar-custom<?php echo $image ? ' py-2 py-sm-4 header-gradient' : ' bg-dark-t-3'; ?>" data-bs-theme="dark" aria-label="Site navigation">
 	<div class="container d-flex flex-row flex-nowrap justify-content-between">
 		<<?php echo $title_elem; ?> class="mb-0">
 			<a class="navbar-brand me-lg-5" href="<?php echo get_home_url(); ?>"><?php echo bloginfo( 'name' ); ?></a>
